@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Learning Adventure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d42426;
+            --secondary: #0a5f38;
+            --accent: #f7c242;
+            --light: #ffffff;
+            --dark: #1a1a2e;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c1e3e 0%, #1a3a6f 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Снег */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+		@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.celebrate {
+    animation: celebrate 0.6s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.shake {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+        /* Шапка */
+        header {
+            background: linear-gradient(to right, var(--primary), #a51e1f);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--light);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo i {
+            color: var(--accent);
+            font-size: 2.2rem;
+        }
+        
+        /* Навигация */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            color: var(--primary);
+        }
+        
+        .nav-btn.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            right: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Карточки слов */
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .word-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(212, 36, 38, 0.25);
+            border-color: var(--accent);
+        }
+        
+        .word-emoji {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+        }
+		
+        	.word-image {
+    width: 120px;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px;
+    filter: none;
+    background: transparent !important;
+}
+
+        .word-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        /* Страница заданий */
+        .levels-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .level-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(212, 36, 38, 0.2);
+            border-color: var(--accent);
+        }
+        
+        .level-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .level-title {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .task-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(212, 36, 38, 0.3);
+            align-self: center;
+        }
+        
+        .task-btn:hover {
+            background: #a51e1f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(212, 36, 38, 0.4);
+        }
+        
+        .task-display {
+            background: rgba(247, 194, 66, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 2px dashed var(--accent);
+            font-weight: 600;
+        }
+        
+        /* Игры */
+        .games-container {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-top: 25px;
+        }
+        
+        .game-tabs {
+            display: flex;
+            background: var(--secondary);
+            padding: 0;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary);
+            position: relative;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .game-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+        
+        /* Игра 1: Угадай слово */
+        .image-game {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .game-image {
+            font-size: 8rem;
+            margin: 20px 0;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .option-btn {
+            background: var(--secondary);
+            color: white;
+            border: 2px solid var(--light);
+            border-radius: 14px;
+            padding: 16px 28px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 160px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-btn:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Игра 2: Пазл */
+        .puzzle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .puzzle-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .puzzle-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .puzzle-btn.undo {
+            background: var(--primary);
+        }
+        
+        .puzzle-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .word-display {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 20px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: rgba(10, 95, 56, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px dashed var(--secondary);
+        }
+        
+        .letters-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 500px;
+            padding: 15px;
+            background: rgba(247, 194, 66, 0.1);
+            border-radius: 12px;
+        }
+        
+        .letter {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: grab;
+            transition: var(--transition);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .letter:active {
+            cursor: grabbing;
+            transform: scale(1.1);
+        }
+        
+        .drop-zone {
+            width: 100%;
+            min-height: 100px;
+            background: rgba(10, 95, 56, 0.1);
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 2px dashed var(--secondary);
+        }
+        
+        .drop-letter {
+            background: var(--accent);
+            color: var(--dark);
+            font-weight: 800;
+        }
+        
+        .error-message {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 15px;
+            min-height: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .error-message.show {
+            opacity: 1;
+        }
+        
+        /* Игра 3: Найди пару */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        .memory-card {
+            aspect-ratio: 1/1;
+            background: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            z-index: 1;
+            transition: var(--transition);
+        }
+        
+        .memory-card.flipped::before {
+            transform: rotateY(180deg);
+            opacity: 0;
+        }
+        
+        .memory-card-content {
+            font-size: 1.4rem;
+            color: var(--light);
+            font-weight: 800;
+            z-index: 2;
+            transform: rotateY(0);
+            transition: var(--transition);
+        }
+        
+        .memory-card.flipped .memory-card-content {
+            transform: rotateY(0);
+        }
+        
+        .memory-card.matched {
+            background: var(--accent);
+        }
+        
+        .memory-card.matched .memory-card-content {
+            color: var(--dark);
+        }
+        
+        /* Игра 4: Mad Libs */
+        .madlibs-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid var(--secondary);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark);
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(247, 194, 66, 0.3);
+        }
+        
+        .story-output {
+            background: rgba(247, 194, 66, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            text-align: center;
+            border: 2px dashed var(--accent);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        
+        /* Кнопки действий */
+        .action-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn.reset {
+            background: var(--primary);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .words-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            .word-emoji {
+                font-size: 2.5rem;
+            }
+            
+            .word-text {
+                font-size: 1rem;
+            }
+            
+            .levels-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .memory-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .nav-btn {
+                padding: 16px 15px;
+                font-size: 1rem;
+            }
+            
+            .game-image {
+                font-size: 6rem;
+            }
+            
+            .options {
+                gap: 12px;
+            }
+            
+            .option-btn {
+                padding: 14px 20px;
+                font-size: 1rem;
+                min-width: 130px;
+            }
+            
+            .tab-btn {
+                padding: 14px 10px;
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .words-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo i {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .game-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Снег -->
+    <div class="snowflakes" id="snowflakes"></div>
+    
+    <!-- Шапка -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-snowflake"></i>
+                <span>Christmas Learning Adventure</span>
+                <i class="fas fa-gift"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" data-section="home">🎄 Home</button>
+            <button class="nav-btn" data-section="games">🎮 Christmas Games</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Главная страница -->
+        <div id="home-section">
+            <h1 class="section-title">Christmas Vocabulary</h1>
+            <div class="words-grid" id="words-grid">
+                <!-- Сюда будут добавляться карточки -->
+            </div>
+        </div>
+        
+        <!-- Страница заданий (изначально скрыта) -->
+        <div id="tasks-section" class="hidden">
+            <h1 class="section-title">Select Your Level</h1>
+            <div class="levels-container">
+                <div class="level-card" data-level="children">
+                    <div class="level-emoji">❄️</div>
+                    <div class="level-title">Level 1</div>
+                    <button class="task-btn" onclick="showTask('children')">Get Task</button>
+                    <div class="task-display" id="children-task"></div>
+                </div>
+                
+                <div class="level-card" data-level="preteens">
+                    <div class="level-emoji">⛄</div>
+                    <div class="level-title">Level 2</div>
+                    <button class="task-btn" onclick="showTask('preteens')">Get Task</button>
+                    <div class="task-display" id="preteens-task"></div>
+                </div>
+                
+                <div class="level-card" data-level="teens">
+                    <div class="level-emoji">🎅</div>
+                    <div class="level-title">Level 3)</div>
+                    <button class="task-btn" onclick="showTask('teens')">Get Task</button>
+                    <div class="task-display" id="teens-task"></div>
+                </div>
+            </div>
+            <button class="task-btn" style="margin-top: 30px; display: block; margin: 30px auto;" onclick="goBackToWords()">Back to Words</button>
+        </div>
+        
+        <!-- Страница игр -->
+        <div id="games-section" class="hidden">
+            <h1 class="section-title">Interactive Christmas Games</h1>
+            
+            <div class="games-container">
+                <div class="game-tabs">
+                    <button class="tab-btn active" data-tab="game1">🎯 Word Guess</button>
+                    <button class="tab-btn" data-tab="game2">🧩 Word Puzzle</button>
+                    <button class="tab-btn" data-tab="game3">🎭 Memory Match</button>
+                    <button class="tab-btn" data-tab="game4">📖 Story Builder</button>
+                </div>
+                
+                <!-- Вкладка 1: Угадай слово -->
+                <div class="tab-content active" id="game1-content">
+                    <h2 class="game-title">Guess the Christmas Word!</h2>
+                    <div class="image-game">
+                        <div class="game-image" id="game-image">🦌</div>
+                        <div class="options" id="options"></div>
+                        <div class="action-btns">
+                            <button class="action-btn" onclick="newWordGame()">
+                                <i class="fas fa-sync-alt"></i> New Word
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Вкладка 2: Пазл -->
+                <div class="tab-content" id="game2-content">
+                    <h2 class="game-title">Christmas Word Puzzle</h2>
+                    <div class="puzzle-container">
+                        <div class="word-display" id="puzzle-display"></div>
+                        <div class="letters-container" id="letters-container"></div>
+                        <div class="drop-zone" id="drop-zone"></div>
+                        <div class="error-message" id="puzzle-error"></div>
+                        <div class="puzzle-controls">
+                            <button class="puzzle-btn undo" onclick="undoPuzzleMove()">
+                                <i class="fas fa-undo"></i> Undo
+                            </button>
+                            <button class="puzzle-btn" onclick="checkPuzzle()">
+                                <i class="fas fa-check"></i> Check Word
+                            </button>
+                            <button class="puzzle-btn" onclick="newPuzzle()">
+                                <i class="fas fa-sync-alt"></i> New Word
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Вкладка 3: Найди пару -->
+                <div class="tab-content" id="game3-content">
+                    <h2 class="game-title">Christmas Memory Match</h2>
+                    <div class="memory-grid" id="memory-grid"></div>
+                    <div class="action-btns">
+                        <button class="action-btn reset" onclick="resetMemoryGame()">
+                            <i class="fas fa-redo"></i> Reset Game
+                        </button>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px; font-style: italic; color: #555;">
+                        Tip: You can replace emojis with your own images in the code
+                    </div>
+                </div>
+                
+                <!-- Вкладка 4: Mad Libs -->
+                <div class="tab-content" id="game4-content">
+                    <h2 class="game-title">Christmas Story Builder</h2>
+                    <div class="madlibs-container">
+                        <div class="form-group">
+                            <label for="adjective">Adjective (e.g., happy, magical):</label>
+                            <input type="text" id="adjective" placeholder="Enter an adjective...">
+                        </div>
+                        <div class="form-group">
+                            <label for="noun">Noun (e.g., reindeer, present):</label>
+                            <input type="text" id="noun" placeholder="Enter a noun...">
+                        </div>
+                        <div class="form-group">
+                            <label for="verb">Verb (e.g., sing, dance):</label>
+                            <input type="text" id="verb" placeholder="Enter a verb...">
+                        </div>
+                        <div class="form-group">
+                            <label for="place">Place (e.g., North Pole, kitchen):</label>
+                            <input type="text" id="place" placeholder="Enter a place...">
+                        </div>
+                        <button class="action-btn" onclick="generateStory()" style="width: 100%;">
+                            <i class="fas fa-book"></i> Create Story
+                        </button>
+                        <div class="story-output" id="story-output">Your Christmas story will appear here...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные
+        const christmasWords = [
+            { word: "Santa Claus", emoji: "🎅" },
+            { word: "Elf", emoji: "🧝", imageUrl: "https://www.pngmart.com/files/5/Elf-PNG-Picture.png"},
+            { word: "Reindeer", emoji: "🦌" },
+            { word: "Snowman", emoji: "⛄" },
+              { 
+        word: "Grinch", 
+        emoji: "💚", 
+        imageUrl: "https://www.pngmart.com/files/11/The-Grinch-PNG-Picture.png"},
+            { word: "Christmas tree", emoji: "🎄" },
+            { word: "Star", emoji: "⭐" },
+            { word: "Bauble", emoji: "🎄", imageUrl: "https://www.pngmart.com/files/13/Colorful-Christmas-Bauble-PNG-Photo.png"},
+            { word: "Tinsel", emoji: "✨", imageUrl: "https://www.pngmart.com/files/10/Tinsel-PNG-Clipart.png"},
+            { word: "Garland", emoji: "🟢", imageUrl: "https://www.pngmart.com/files/4/Garland-PNG-HD.png"},
+            { word: "Stocking", emoji: "🧦", imageUrl: "https://www.pngmart.com/files/10/Red-Christmas-Stockings-Transparent-Background.png"},
+            { word: "Wreath", emoji: "🍃", imageUrl: "https://www.pngmart.com/files/3/Christmas-Wreath-PNG-Free-Download.png"},
+            { word: "Present", emoji: "🎁" },
+            { word: "Candy cane", emoji: "🍭", imageUrl: "https://www.pngmart.com/files/11/Christmas-Candy-Cane-PNG-Photos.png" },
+            { word: "Gingerbread", emoji: "🍪", imageUrl: "https://www.pngmart.com/files/11/Gingerbread-PNG-Background-Image.png"},
+            { word: "Snow", emoji: "❄️" },
+            { word: "Sleigh", emoji: "🛷" },
+            { word: "Fireplace", emoji: "🔥", imageUrl: "https://www.pngmart.com/files/11/Fireplace-PNG-Photos.png"},
+            { word: "Candle", emoji: "🕯️" },
+            { word: "Snowflake", emoji: "❄️" }
+        ];
+        
+        const tasks = {
+            children: [
+                "Trace the letters: C-H-R-I-S-T-M-A-S.",
+                "Make a paper chain with 5 links. On each, write a Christmas word:",
+                "Listen to “We Wish You a Merry Christmas” and clap when you hear “merry”.",
+                "Найди по комнате предметы по начальной букве: A, S, N, T, A,",
+                "Make a Christmas card. Write: “Merry Christmas!”",
+                "Play a Christmas Bingo",
+                "Найди в тексте 5 знакомых слов",
+                "Draw what Santa is doing now",
+                "Listen to a Christmas word (e.g., \"elf\") and draw it.",
+                "Прочитай 5 слов про Christmas и раскрась их: tree, Christmas, Santa, reindeer, gift.",
+                "Solve a Christmas puzzle",
+                "Собери новогоднюю мини-книжку",
+                "Make a Christmas rhyme",
+                "Listen for the Christmas Words",
+                "Make a Christmas stocking and write your name",
+                "Count the ornaments on the Christmas tree",
+                "Say what Santa does at 9 o’clock, 12 o’clock and 7 o’clock",
+                "Make your Christmas name",
+                "Составь 3 Christmas предложения по образцу: “I see a ___.",
+                "Look at the picture and name Christmas things"
+            ],
+            preteens: [
+                "Write a 4-line Christmas poem using rhyming words (e.g., tree/me, snow/go).",
+                "Design your own Christmas elf and describe it in 3 English sentences.",
+                "Watch a 2-minute Christmas video and write 3 new words you heard.",
+                "Make a 5-question Christmas interview. Ask your groupmate, write the answers.",
+                "Write a short letter to Santa (5–6 sentences): what you want, why, and a thank-you.",
+                "Describe your perfect Christmas morning in 5 sentences.",
+                "Compare Santa Claus and Ded Moroz in 3 sentences.",
+                "Create a Christmas-themed emoji",
+                "Describe your Christmas room",
+                "Напиши 5 пожеланий друзьям (I wish you…).",
+                "Write 3 rules for Christmas elves",
+                "Make a Christmas comics",
+                "Заполни мини-анкету о себе (favourite gift, favourite Christmas song, favourite Christmas food)",
+                "Make a short video where you talk about Christmas. (I like/don’t like Christmas. On Christmas I usually… My favourite Christmas thing is…)",
+                "Write a Christmas riddle",
+                "Составь слова! Составь как можно больше слов из букв слова \"MISTLETOE\".",
+                "Придумай новую Christmas tradition и опиши её.",
+                "Составь 3 предложения в будущем времени о планах на holidays.",
+                "Исправь письмо эльфа («Hello, my friend! My name is Buddy. I am a elf from the North Pole. Santa are very busy now. He fly around the world tonight in he sleigh. The reindeers is ready to go! I am make lots of toys in my workshop. Yesterday I maked a big teddy bear. Do you want it? Christmas is my favourite holiday. We sings songs and eating cookies. It is very fun! Write to me soon! Your friend, Buddy the Elf»)",
+                "Make an ornament"
+            ],
+            teens: [
+                "Analyse the message of a Christmas song — what emotions does it express? (3–4 sentences)",
+                "Rewrite a classic Christmas carol in modern slang",
+                "Invent a new Christmas tradition for the future and pitch it",
+                "Create a “Christmas Survival Guide” for aliens visiting Earth",
+                "Translate a short Russian Christmas poem into English — keep the rhythm if possible!",
+                "Describe a snowy landscape using only sensory language (sight, sound, smell, touch — no “snow” or “white”!).",
+                "Make a list of “Top 5 Worst Christmas Gifts”",
+                "Analyse a Christmas ad — what emotions does it use?",
+                "Find 3 idioms with “Christmas” or “winter” and use each in a sentence showing you understand the meaning.",
+                "Write a paragraph: “Why schools should/should not have Christmas break homework.”",
+                "Write a social media post/a diary entry about your perfect Christmas",
+                "Write top-5 list “Overrated Christmas Things”",
+                "Make a Christmas meme",
+                "Посмотрите новогоднее обращение лидера любой англоязычной страны и выделите 3 ключевых сообщения.",
+                "Make a test “What Christmas thing are you?” for your friends",
+                "Write a recipe for a Christmas dish",
+                "Make your perfect Christmas playlist",
+                "Make a Christmas craft",
+                "Think of a Christmas game and play it.",
+                "Tell a Christmas story that happened to you."
+            ]
+        };
+        
+        // Отслеживание выполненных заданий
+        const completedTasks = {
+            children: new Set(),
+            preteens: new Set(),
+            teens: new Set()
+        };
+        
+        // Инициализация игр
+        let currentWordIndex = 0;
+        let currentPuzzleWord = "";
+        let puzzleLetters = [];
+        let puzzleMovesHistory = []; // История ходов для отмены
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            createWordCards();
+            setupNavigation();
+            setupGameTabs();
+            initWordGame();
+            initPuzzleGame();
+            initMemoryGame();
+            createSnowflakes();
+        });
+        
+        // Создание карточек слов
+        function createWordCards() {
+    const grid = document.getElementById('words-grid');
+    grid.innerHTML = '';
+    
+    christmasWords.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'word-card';
+        
+        // Проверяем, есть ли картинка
+        if (item.imageUrl) {
+            // Используем картинку
+            card.innerHTML = `
+                <img src="${item.imageUrl}" alt="${item.word}" class="word-image">
+                <div class="word-text">${item.word}</div>
+            `;
+        } else {
+            // Используем эмодзи
+            card.innerHTML = `
+                <span class="word-emoji">${item.emoji}</span>
+                <div class="word-text">${item.word}</div>
+            `;
+        }
+        
+        card.addEventListener('click', () => showTasksPage());
+        grid.appendChild(card);
+    });
+}
+        
+        // Навигация
+        function setupNavigation() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const section = btn.dataset.section;
+                    showSection(section);
+                    
+                    // Обновить активную кнопку
+                    navButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+        }
+        
+        function setupGameTabs() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.dataset.tab;
+                    showGameTab(tab);
+                    
+                    // Обновить активную кнопку
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+        }
+        
+        function showSection(section) {
+            document.getElementById('home-section').classList.toggle('hidden', section !== 'home');
+            document.getElementById('games-section').classList.toggle('hidden', section !== 'games');
+            document.getElementById('tasks-section').classList.toggle('hidden', section !== 'tasks');
+        }
+        
+        function showGameTab(tab) {
+            // Скрыть все вкладки
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Показать нужную вкладку
+            document.getElementById(`${tab}-content`).classList.add('active');
+        }
+        
+        function showTasksPage() {
+            showSection('tasks');
+            
+            // Обновить навигацию
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-section="home"]').classList.add('active');
+        }
+        
+        function goBackToWords() {
+            showSection('home');
+        }
+        
+        // Задания
+        function showTask(level) {
+            const availableTasks = tasks[level].filter((task, index) => !completedTasks[level].has(index));
+            
+            if (availableTasks.length === 0) {
+                // Все задания выполнены, сбросить
+                completedTasks[level] = new Set();
+                alert("You've completed all tasks! Starting over with new ones.");
+                showTask(level);
+                return;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * availableTasks.length);
+            const task = availableTasks[randomIndex];
+            const taskIndex = tasks[level].indexOf(task);
+            
+            completedTasks[level].add(taskIndex);
+            
+            document.getElementById(`${level}-task`).textContent = task;
+        }
+        
+        // Игра 1: Угадай слово
+        function initWordGame() {
+            newWordGame();
+        }
+        
+        function newWordGame() {
+   // Выбрать случайное слово
+    currentWordIndex = Math.floor(Math.random() * christmasWords.length);
+    const currentWord = christmasWords[currentWordIndex];
+    
+    const gameImageEl = document.getElementById('game-image');
+    
+    // Очищаем содержимое
+    gameImageEl.innerHTML = '';
+    
+    // Проверяем, есть ли картинка
+    if (currentWord.imageUrl) {
+        const img = document.createElement('img');
+        img.src = currentWord.imageUrl;
+        img.alt = currentWord.word;
+        img.style.width = '120px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        gameImageEl.appendChild(img);
+    } else {
+        gameImageEl.textContent = currentWord.emoji;
+    }
+            
+            // Создать варианты ответов
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            // Правильный ответ
+            const correctOption = currentWord.word;
+            
+            // Два неправильных ответа
+            const wrongOptions = [];
+            while (wrongOptions.length < 2) {
+                const randomIndex = Math.floor(Math.random() * christmasWords.length);
+                if (randomIndex !== currentWordIndex && !wrongOptions.includes(christmasWords[randomIndex].word)) {
+                    wrongOptions.push(christmasWords[randomIndex].word);
+                }
+            }
+            
+            const allOptions = [correctOption, ...wrongOptions].sort(() => Math.random() - 0.5);
+            
+            allOptions.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => {
+                    if (option === correctOption) {
+                        handleCorrectAnswer();
+                    } else {
+                        handleWrongAnswer(btn);
+                    }
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+        
+        function handleCorrectAnswer() {
+            const image = document.getElementById('game-image');
+            image.classList.add('celebrate');
+            setTimeout(() => {
+                image.classList.remove('celebrate');
+            }, 600);
+        }
+        
+        function handleWrongAnswer(element) {
+            element.classList.add('shake');
+            setTimeout(() => {
+                element.classList.remove('shake');
+            }, 500);
+        }
+        
+        // Игра 2: Пазл
+        function initPuzzleGame() {
+            newPuzzle();
+        }
+        
+        function newPuzzle() {
+            // Очистить историю ходов
+            puzzleMovesHistory = [];
+            
+            // Выбрать случайное слово
+            const randomIndex = Math.floor(Math.random() * christmasWords.length);
+            currentPuzzleWord = christmasWords[randomIndex].word.split(' ')[0].toUpperCase(); // Берем первое слово
+            
+            // Создать массив букв и перемешать
+            puzzleLetters = currentPuzzleWord.split('');
+            puzzleLetters.sort(() => Math.random() - 0.5);
+            
+            // Обновить отображение
+            document.getElementById('puzzle-display').textContent = '_'.repeat(currentPuzzleWord.length);
+            
+            // Создать буквы для перетаскивания
+            const lettersContainer = document.getElementById('letters-container');
+            lettersContainer.innerHTML = '';
+            
+           puzzleLetters.forEach((letter, index) => {
+    const letterEl = document.createElement('div');
+    letterEl.className = 'letter';
+    letterEl.textContent = letter;
+    letterEl.dataset.letterIndex = index; // Уникальный ID
+    letterEl.draggable = true;
+    letterEl.addEventListener('dragstart', dragStart);
+    lettersContainer.appendChild(letterEl);
+});
+            
+            // Очистить зону сборки
+            document.getElementById('drop-zone').innerHTML = '';
+            
+            // Скрыть сообщение об ошибке
+            document.getElementById('puzzle-error').classList.remove('show');
+        }
+        
+       function dragStart(e) {
+    const letter = e.target.textContent;
+    const letterIndex = e.target.dataset.letterIndex;
+    // Передаём и букву, и её уникальный индекс
+    e.dataTransfer.setData('text/plain', JSON.stringify({ letter, letterIndex }));
+    e.dataTransfer.effectAllowed = 'move';
+}
+        
+        function undoPuzzleMove() {
+            if (puzzleMovesHistory.length === 0) return;
+            
+            const lastMove = puzzleMovesHistory.pop();
+            const dropZone = document.getElementById('drop-zone');
+            const lettersContainer = document.getElementById('letters-container');
+            
+            // Убрать букву из зоны сборки
+            const dropLetters = dropZone.querySelectorAll('.drop-letter');
+            if (dropLetters.length > 0) {
+                const lastLetter = dropLetters[dropLetters.length - 1];
+                lastLetter.remove();
+                
+                // Вернуть букву в исходную позицию
+                const letterEl = document.createElement('div');
+                letterEl.className = 'letter';
+                letterEl.textContent = lastMove.letter;
+letterEl.dataset.letterIndex = lastMove.letterIndex;
+                letterEl.draggable = true;
+                letterEl.addEventListener('dragstart', dragStart);
+                lettersContainer.appendChild(letterEl);
+            }
+            
+            // Обновить отображение слова
+            const currentLetters = Array.from(dropZone.querySelectorAll('.drop-letter')).map(el => el.textContent).join('');
+            document.getElementById('puzzle-display').textContent = 
+                currentLetters.padEnd(currentPuzzleWord.length, '_');
+        }
+        
+        function checkPuzzle() {
+            const dropZone = document.getElementById('drop-zone');
+            const letters = Array.from(dropZone.children).map(el => el.textContent).join('');
+            
+            if (letters === currentPuzzleWord) {
+                dropZone.classList.add('celebrate');
+                setTimeout(() => {
+                    dropZone.classList.remove('celebrate');
+                    alert('Correct! Well done!');
+                }, 600);
+            } else {
+                // Показать сообщение об ошибке
+                const errorEl = document.getElementById('puzzle-error');
+                errorEl.textContent = "Not quite right! Try again.";
+                errorEl.classList.add('show');
+                
+                // Через 2 секунды вернуть все на место
+                setTimeout(() => {
+                    newPuzzle();
+                }, 2000);
+            }
+        }
+        
+        // Перетаскивание для пазла
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropZone = document.getElementById('drop-zone');
+            
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            });
+            
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+const { letter, letterIndex } = data;
+
+// Находим исходный элемент по уникальному индексу
+const letters = document.querySelectorAll('.letter');
+let sourceElement = null;
+letters.forEach(el => {
+    if (el.dataset.letterIndex == letterIndex) {
+        sourceElement = el;
+    }
+});
+                
+                if (sourceElement) {
+                    // Запомнить ход для отмены
+                    puzzleMovesHistory.push({ 
+                        letter: letter,
+						letterIndex: letterIndex, 
+                        from: 'letters' 
+                    });
+                    
+                    // Создать копию для drop зоны
+                    const dropLetter = sourceElement.cloneNode(true);
+                    dropLetter.classList.add('drop-letter');
+                    dropLetter.draggable = false;
+                    
+                    // Добавить в зону
+                    dropZone.appendChild(dropLetter);
+                    
+                    // Убрать из исходной позиции
+                    sourceElement.remove();
+                    
+                    // Обновить отображение слова
+                    const currentLetters = Array.from(dropZone.querySelectorAll('.drop-letter')).map(el => el.textContent).join('');
+                    document.getElementById('puzzle-display').textContent = 
+                        currentLetters.padEnd(currentPuzzleWord.length, '_');
+                    
+                    // Скрыть сообщение об ошибке
+                    document.getElementById('puzzle-error').classList.remove('show');
+                }
+            });
+        });
+        
+        // Игра 3: Найди пару
+        function initMemoryGame() {
+            resetMemoryGame();
+        }
+        
+        function resetMemoryGame() {
+            // Выбрать 12 случайных слов (для 24 карточек)
+            const selectedWords = [...christmasWords].sort(() => 0.5 - Math.random()).slice(0, 12);
+            memoryCards = [];
+            
+            // Создать пары (слово и эмодзи)
+           selectedWords.forEach(item => {
+    memoryCards.push({ 
+        type: 'word', 
+        value: item.word, 
+        emoji: item.emoji,
+        imageUrl: item.imageUrl  // ← добавлено
+    });
+    memoryCards.push({ 
+        type: 'emoji', 
+        value: item.emoji, 
+        word: item.word,
+        imageUrl: item.imageUrl  // ← добавлено
+    });
+});
+            // Перемешать
+            memoryCards.sort(() => 0.5 - Math.random());
+            
+            // Создать карточки
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+            flippedCards = [];
+            matchedPairs = 0;
+            
+            memoryCards.forEach((card, index) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'memory-card';
+                cardEl.dataset.index = index;
+                cardEl.dataset.value = card.value;
+                cardEl.dataset.type = card.type;
+                cardEl.dataset.imageUrl = card.imageUrl || '';
+				
+                const content = document.createElement('div');
+                content.className = 'memory-card-content';
+                content.textContent = '?';
+                cardEl.appendChild(content);
+                
+                cardEl.addEventListener('click', flipCard);
+                grid.appendChild(cardEl);
+            });
+        }
+        
+        function flipCard() {
+            if (flippedCards.length < 2 && !this.classList.contains('flipped') && !this.classList.contains('matched')) {
+                this.classList.add('flipped');
+                const content = this.querySelector('.memory-card-content');
+                if (this.dataset.type === 'word') {
+    content.textContent = this.dataset.value;
+} else {
+    const imgUrl = this.dataset.imageUrl;
+    if (imgUrl) {
+        content.innerHTML = `<img src="${imgUrl}" alt="Christmas item" style="width: 80%; height: auto;">`;
+    } else {
+        content.textContent = this.dataset.value;
+    }
+}
+                flippedCards.push(this);
+                
+                if (flippedCards.length === 2) {
+                    setTimeout(checkMatch, 500);
+                }
+            }
+        }
+        
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            let isMatch = false;
+            
+            // Проверяем совпадение
+            if (card1.dataset.type === 'word' && card2.dataset.type === 'emoji') {
+                isMatch = card1.dataset.value === christmasWords.find(w => w.emoji === card2.dataset.value).word;
+            } else if (card1.dataset.type === 'emoji' && card2.dataset.type === 'word') {
+                isMatch = card2.dataset.value === christmasWords.find(w => w.emoji === card1.dataset.value).word;
+            }
+            
+            if (isMatch) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                // Проверить победу
+                if (matchedPairs === 12) {
+                    setTimeout(() => {
+                        alert('Congratulations! You matched all pairs!');
+                        resetMemoryGame();
+                    }, 1000);
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.querySelector('.memory-card-content').textContent = '?';
+                card2.querySelector('.memory-card-content').textContent = '?';
+            }
+            
+            flippedCards = [];
+        }
+        
+        // Игра 4: Mad Libs
+        function generateStory() {
+            const adjective = document.getElementById('adjective').value || 'festive';
+            const noun = document.getElementById('noun').value || 'reindeer';
+            const verb = document.getElementById('verb').value || 'sing';
+            const place = document.getElementById('place').value || 'North Pole';
+            
+       const story = `It was a ${adjective} night in the ${place} when a tiny ${noun} decided to ${verb} under the stars. 
+               Santa saw the ${noun} and smiled, inviting it to join his sleigh ride. 
+               Together, they ${verb} through the sky, spreading joy to every home. 
+               It became the most unforgettable Christmas adventure!`;
+            
+            document.getElementById('story-output').textContent = story;
+        }
+        
+        // Эффект снега
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            const snowflakesCount = 50;
+            
+            for (let i = 0; i < snowflakesCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                
+                // Случайный размер
+                const size = Math.random() * 3 + 1;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // Случайная позиция
+                snowflake.style.left = `${Math.random() * 100}%`;
+                
+                // Случайная скорость
+                const duration = Math.random() * 10 + 5;
+                snowflake.style.animationDuration = `${duration}s`;
+                
+                // Случайная задержка
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(snowflake);
+            }
+        }
+    </script>
+</body>
+</html>
